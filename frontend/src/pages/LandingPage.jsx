@@ -395,7 +395,7 @@ const LandingPage = () => {
       </section>
 
       {/* Three Steps Section */}
-      <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
+      <section className="py-32 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
             <h2 className="text-[48px] font-bold text-gray-900 mb-4">Three Simple Steps to Work with Us</h2>
