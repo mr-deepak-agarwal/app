@@ -478,45 +478,47 @@ const LandingPage = () => {
       {/* Blog Section */}
       <section id="blog" className="py-24 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
-          <div className="flex items-center justify-between mb-12">
-            <div>
-              <h2 className="text-[48px] font-bold text-gray-900 mb-2">Our Blog</h2>
-              <p className="text-[17px] text-gray-600">Check the best consulting resources and the latest news about our company.</p>
+          <div className="grid lg:grid-cols-12 gap-12 mb-12">
+            {/* Left Side - Text and Button */}
+            <div className="lg:col-span-4">
+              <h2 className="text-[48px] leading-[1.1] font-bold text-gray-900 mb-4">Our Blog</h2>
+              <p className="text-[17px] text-gray-600 leading-[1.7] mb-8">Check the best consulting resources and the latest news about our company.</p>
+              <Button
+                className="bg-pink-500 hover:bg-pink-600 text-white h-14 px-8 text-[15px] font-medium rounded-full flex items-center"
+              >
+                Read All Articles
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
             </div>
-            <Button
-              variant="outline"
-              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white h-12 px-6 text-[14px] font-medium rounded-full hidden md:flex items-center"
-            >
-              Read All Articles
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-          </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              { img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=85', title: 'Strategic Planning Steps That Will Help You to Grow Your Business', date: 'February 13, 2025', category: 'Articles' },
-              { img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop&q=85', title: 'Top Five Trends for Business Consulting Companies', date: 'February 11, 2025', category: 'Tutorials' }
-            ].map((blog, idx) => (
-              <Card key={idx} className="group overflow-hidden hover:shadow-2xl rounded-2xl border-0">
-                <div className="relative overflow-hidden">
-                  <img src={blog.img} alt={blog.title} className="w-full h-64 object-cover"/>
-                </div>
-                <CardContent className="p-8">
-                  <h3 className="text-[22px] font-bold text-gray-900 mb-4 leading-[1.4] hover:text-emerald-600 cursor-pointer">
-                    {blog.title}
-                  </h3>
-                  <p className="text-[15px] text-gray-600 leading-[1.7] mb-4">
-                    The business environment is changing rapidly with new challenges and opportunities emerging every day.
-                  </p>
-                  <div className="flex items-center text-[13px] text-gray-500">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    {blog.date}
-                    <span className="mx-2">•</span>
-                    {blog.category}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            {/* Right Side - Blog Cards */}
+            <div className="lg:col-span-8">
+              <div className="grid md:grid-cols-2 gap-8">
+                {[
+                  { img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=85', title: 'Content Marketing Steps That Will Help You to Grow Your Business', desc: 'The macro-environment, over which a firm holds little control, consists of a variety of external factors that manifest on a large scale.', date: 'February 13, 2022', category: 'Articles' },
+                  { img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop&q=85', title: 'Top Five Trends for Small Investment Companies Marketing', desc: 'The micro-environment, over which a firm holds a greater amount control, typically includes Employees, Suppliers and the Media.', date: 'February 11, 2023', category: 'Tutorials' }
+                ].map((blog, idx) => (
+                  <Card key={idx} className="group overflow-hidden hover:shadow-2xl rounded-2xl border-0">
+                    <div className="relative overflow-hidden">
+                      <img src={blog.img} alt={blog.title} className="w-full h-56 object-cover"/>
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="text-[20px] font-bold text-gray-900 mb-3 leading-[1.3] hover:text-emerald-600 cursor-pointer">
+                        {blog.title}
+                      </h3>
+                      <p className="text-[15px] text-gray-600 leading-[1.7] mb-4">
+                        {blog.desc}
+                      </p>
+                      <div className="flex items-center text-[13px] text-gray-500">
+                        {blog.date}
+                        <span className="mx-2">•</span>
+                        {blog.category}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
