@@ -174,7 +174,7 @@ const LandingPage = () => {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-24 bg-gray-50 relative">
+      <section id="about" className="py-32 bg-gray-50 relative">
         <div className="absolute top-20 right-20">
           <svg className="w-48 h-48 opacity-5" viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="3" fill="none" className="text-emerald-600"/>
