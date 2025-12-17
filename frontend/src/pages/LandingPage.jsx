@@ -261,7 +261,7 @@ const LandingPage = () => {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-24 bg-white">
+      <section id="services" className="py-32 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
             <h2 className="text-[48px] leading-[1.2] font-bold text-gray-900 mb-6">
