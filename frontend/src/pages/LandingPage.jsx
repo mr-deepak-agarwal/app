@@ -575,103 +575,103 @@ const LandingPage = () => {
           </div>
         </div>
         
-        <div className="grid lg:grid-cols-2">
-          {/* Left Side - Green Gradient with Contact Cards */}
-          <div className="bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 py-32 px-12 relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-              <svg className="w-full h-full" viewBox="0 0 1440 320">
-                <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-              </svg>
+        <div className="max-w-[1400px] mx-auto px-8">
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Left Side - Green Gradient with Contact Cards */}
+            <div className="bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 p-12 rounded-3xl relative overflow-hidden shadow-lg">
+              <div className="absolute inset-0 opacity-10">
+                <svg className="w-full h-full" viewBox="0 0 1440 320">
+                  <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                </svg>
+              </div>
+
+              <div className="relative z-10 space-y-6 h-full flex flex-col justify-center">
+                {/* Address Card */}
+                <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-7 h-7 text-emerald-600" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-[18px] font-bold text-gray-900 mb-2">Address</h3>
+                      <p className="text-[14px] text-gray-600 leading-[1.6] mb-2">
+                        2nd Floor, CMM Building, Rua de Ourém, Panaji, Goa 403001, India
+                      </p>
+                      <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium text-[13px] underline">See Map</a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Email Card */}
+                <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-7 h-7 text-emerald-600" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-[18px] font-bold text-gray-900 mb-2">Email</h3>
+                      <p className="text-[14px] text-gray-600 mb-2">contact@marcglocal.com</p>
+                      <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[13px] underline">Say Hello</a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Phone Card */}
+                <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-7 h-7 text-emerald-600" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-[18px] font-bold text-gray-900 mb-2">Phone</h3>
+                      <p className="text-[14px] text-gray-600 mb-2">+91 93596 28675</p>
+                      <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700 font-medium text-[13px] underline">Call now</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="relative z-10 space-y-8 max-w-md">
-              {/* Address Card */}
-              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8">
-                <div className="flex items-start space-x-5">
-                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-8 h-8 text-emerald-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-[20px] font-bold text-gray-900 mb-2">Address</h3>
-                    <p className="text-[15px] text-gray-600 leading-[1.7] mb-3">
-                      2nd Floor, CMM Building,<br/>
-                      Rua de Ourém, Panaji,<br/>
-                      Goa 403001, India
+            {/* Right Side - White Form in Rounded Card */}
+            <div className="flex items-center">
+              <div className="w-full">
+                <div className="bg-white rounded-3xl p-10 shadow-lg border-2 border-gray-100">
+                  <h3 className="text-[38px] leading-[1.1] font-bold text-gray-900 mb-8">We'd love to hear from you</h3>
+                  <form className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-[15px] font-medium text-gray-900 mb-2">Name</label>
+                        <input
+                          type="text"
+                          placeholder="Enter your name"
+                          className="w-full px-5 h-12 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[15px] font-medium text-gray-900 mb-2">Email</label>
+                        <input
+                          type="email"
+                          placeholder="Enter your email"
+                          className="w-full px-5 h-12 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-[15px] font-medium text-gray-900 mb-2">Message</label>
+                      <textarea
+                        rows="5"
+                        placeholder="Enter your message"
+                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px] bg-white"
+                      ></textarea>
+                    </div>
+                    <p className="text-[13px] text-gray-500 leading-[1.6]">
+                      All the fields are required. By sending the form you agree to the <a href="#" className="text-emerald-600 hover:underline">Terms & Conditions</a> and <a href="#" className="text-emerald-600 hover:underline">Privacy Policy</a>.
                     </p>
-                    <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">See Map</a>
-                  </div>
+                    <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[15px] font-medium rounded-lg">
+                      Send Message
+                    </Button>
+                  </form>
                 </div>
-              </div>
-
-              {/* Email Card */}
-              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8">
-                <div className="flex items-start space-x-5">
-                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-8 h-8 text-emerald-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-[20px] font-bold text-gray-900 mb-2">Email</h3>
-                    <p className="text-[15px] text-gray-600 mb-3">contact@marcglocal.com</p>
-                    <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">Say Hello</a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Phone Card */}
-              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8">
-                <div className="flex items-start space-x-5">
-                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-8 h-8 text-emerald-600" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-[20px] font-bold text-gray-900 mb-2">Phone</h3>
-                    <p className="text-[15px] text-gray-600 mb-3">+91 93596 28675</p>
-                    <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">Call now</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side - White Form in Rounded Card */}
-          <div className="bg-white py-32 px-12 flex items-center">
-            <div className="w-full max-w-xl mx-auto">
-              <div className="bg-white rounded-3xl p-10 shadow-lg border-2 border-gray-100">
-                <h3 className="text-[38px] leading-[1.1] font-bold text-gray-900 mb-8">We'd love to hear from you</h3>
-                <form className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-[15px] font-medium text-gray-900 mb-2">Name</label>
-                      <input
-                        type="text"
-                        placeholder="Enter your name"
-                        className="w-full px-5 h-12 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[15px] font-medium text-gray-900 mb-2">Email</label>
-                      <input
-                        type="email"
-                        placeholder="Enter your email"
-                        className="w-full px-5 h-12 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-[15px] font-medium text-gray-900 mb-2">Message</label>
-                    <textarea
-                      rows="5"
-                      placeholder="Enter your message"
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px] bg-white"
-                    ></textarea>
-                  </div>
-                  <p className="text-[13px] text-gray-500 leading-[1.6]">
-                    All the fields are required. By sending the form you agree to the <a href="#" className="text-emerald-600 hover:underline">Terms & Conditions</a> and <a href="#" className="text-emerald-600 hover:underline">Privacy Policy</a>.
-                  </p>
-                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[15px] font-medium rounded-lg">
-                    Send Message
-                  </Button>
-                </form>
               </div>
             </div>
           </div>
