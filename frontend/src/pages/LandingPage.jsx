@@ -562,77 +562,93 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Contact Section - Green Gradient */}
-      <section id="contact" className="py-24 bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-900 text-white relative overflow-hidden">
-        <div className="absolute bottom-0 right-0">
-          <svg className="w-72 h-72 opacity-5" viewBox="0 0 200 200" fill="currentColor">
-            <circle cx="100" cy="100" r="80" className="text-white"/>
+      {/* Contact Section */}
+      <section id="contact" className="py-32 bg-white relative overflow-hidden">
+        {/* Decorative Circles */}
+        <div className="absolute top-20 right-20">
+          <svg className="w-64 h-64 opacity-5" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="3" fill="none" className="text-emerald-600"/>
+            <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="3" fill="none" className="text-emerald-600"/>
           </svg>
         </div>
 
         <div className="max-w-[1400px] mx-auto px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-[48px] font-bold mb-4">
+            <h2 className="text-[48px] leading-[1.1] font-bold text-gray-900 mb-4">
               Let's have a conversation
             </h2>
-            <p className="text-[17px] text-emerald-100 max-w-3xl mx-auto">
-              We're open to talking to good people. Just say hello, and we'll start productive cooperation.
+            <p className="text-[17px] text-gray-600 max-w-3xl mx-auto leading-[1.7]">
+              We're open to talking to good people. Just say hello, and we'll start productive cooperation. Start your own success story.
             </p>
           </div>
 
+          {/* Contact Info Cards */}
           <div className="grid lg:grid-cols-3 gap-8 mb-16">
-            <div className="bg-emerald-600/50 backdrop-blur-sm border-2 border-white/20 p-10 rounded-3xl text-center hover:bg-emerald-600/70">
-              <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-6">
-                <MapPin className="w-9 h-9 text-white" />
+            {/* Address Card */}
+            <div className="bg-white border-2 border-gray-100 p-10 rounded-3xl text-center hover:shadow-lg transition-shadow">
+              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <MapPin className="w-9 h-9 text-emerald-600" />
               </div>
-              <h3 className="text-[20px] font-bold mb-4">Address</h3>
-              <p className="text-[15px] text-emerald-100 mb-4 leading-[1.7]">
+              <h3 className="text-[20px] font-bold text-gray-900 mb-4">Address</h3>
+              <p className="text-[15px] text-gray-600 mb-4 leading-[1.7]">
                 2nd Floor, CMM Building,<br/>
                 Rua de Ourém, Panaji,<br/>
                 Goa 403001, India
               </p>
-              <a href="#" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">See Map</a>
+              <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px]">See Map</a>
+              <div className="mt-2 w-8 h-0.5 bg-emerald-600 mx-auto"></div>
             </div>
 
-            <div className="bg-white/95 backdrop-blur-sm border-2 border-white p-10 rounded-3xl text-center text-gray-900">
-              <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            {/* Email Card */}
+            <div className="bg-white border-2 border-gray-100 p-10 rounded-3xl text-center hover:shadow-lg transition-shadow">
+              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Mail className="w-9 h-9 text-emerald-600" />
               </div>
-              <h3 className="text-[20px] font-bold mb-4">Email</h3>
+              <h3 className="text-[20px] font-bold text-gray-900 mb-4">Email</h3>
               <p className="text-[15px] text-gray-600 mb-4">contact@marcglocal.com</p>
-              <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">Say Hello</a>
+              <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px]">Say Hello</a>
+              <div className="mt-2 w-8 h-0.5 bg-emerald-600 mx-auto"></div>
             </div>
 
-            <div className="bg-emerald-600/50 backdrop-blur-sm border-2 border-white/20 p-10 rounded-3xl text-center hover:bg-emerald-600/70">
-              <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-6">
-                <Phone className="w-9 h-9 text-white" />
+            {/* Phone Card */}
+            <div className="bg-white border-2 border-gray-100 p-10 rounded-3xl text-center hover:shadow-lg transition-shadow">
+              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Phone className="w-9 h-9 text-emerald-600" />
               </div>
-              <h3 className="text-[20px] font-bold mb-4">Phone</h3>
-              <p className="text-[15px] text-emerald-100 mb-4">+91 93596 28675</p>
-              <a href="tel:+919359628675" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">Call now</a>
+              <h3 className="text-[20px] font-bold text-gray-900 mb-4">Phone</h3>
+              <p className="text-[15px] text-gray-600 mb-4">+91 93596 28675</p>
+              <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px]">Call now</a>
+              <div className="mt-2 w-8 h-0.5 bg-emerald-600 mx-auto"></div>
             </div>
           </div>
 
-          <div className="bg-white/95 backdrop-blur-sm p-12 rounded-3xl max-w-3xl mx-auto text-gray-900">
-            <h3 className="text-[28px] font-bold mb-8 text-center">We'd love to hear from you</h3>
+          {/* Contact Form */}
+          <div className="bg-white border-2 border-gray-100 p-12 rounded-3xl max-w-3xl mx-auto">
+            <h3 className="text-[28px] font-bold text-gray-900 mb-8 text-center">We'd love to hear from you</h3>
             <form className="space-y-6">
-              <input
-                type="text"
-                placeholder="Name"
-                className="w-full px-6 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px]"
-              />
-              <input
-                type="email"
-                placeholder="Email"
-                className="w-full px-6 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px]"
-              />
-              <textarea
-                rows="6"
-                placeholder="Message"
-                className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px]"
-              ></textarea>
-              <p className="text-[12px] text-gray-500">
-                All the fields are required. By sending the form you agree to the Terms & Conditions and Privacy Policy.
+              <div>
+                <input
+                  type="text"
+                  placeholder="Name"
+                  className="w-full px-6 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
+                />
+              </div>
+              <div>
+                <input
+                  type="email"
+                  placeholder="Email"
+                  className="w-full px-6 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
+                />
+              </div>
+              <div>
+                <textarea
+                  rows="6"
+                  placeholder="Message"
+                  className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px] bg-white"
+                ></textarea>
+              </div>
+              <p className="text-[13px] text-gray-500">
+                All the fields are required. By sending the form you agree to the <a href="#" className="text-emerald-600 hover:underline">Terms & Conditions</a> and <a href="#" className="text-emerald-600 hover:underline">Privacy Policy</a>.
               </p>
               <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[15px] font-medium rounded-lg">
                 Send Message
