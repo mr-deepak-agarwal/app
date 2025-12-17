@@ -563,7 +563,18 @@ const LandingPage = () => {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-0 bg-white relative overflow-hidden">
+      <section id="contact" className="py-32 bg-white relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-8 mb-16">
+          <div className="text-center">
+            <h2 className="text-[48px] leading-[1.1] font-bold text-gray-900 mb-4">
+              Let's have a conversation
+            </h2>
+            <p className="text-[17px] text-gray-600 max-w-3xl mx-auto leading-[1.7]">
+              We're open to talking to good people. Just say hello, and we'll start productive cooperation. Start your own success story.
+            </p>
+          </div>
+        </div>
+        
         <div className="grid lg:grid-cols-2">
           {/* Left Side - Green Gradient with Contact Cards */}
           <div className="bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 py-32 px-12 relative overflow-hidden">
