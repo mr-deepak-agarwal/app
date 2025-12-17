@@ -340,7 +340,7 @@ const LandingPage = () => {
       </section>
 
       {/* Case Studies */}
-      <section id="portfolio" className="py-24 bg-white relative">
+      <section id="portfolio" className="py-32 bg-white relative">
         <div className="absolute top-20 right-20">
           <svg className="w-56 h-56 opacity-5" viewBox="0 0 200 200" fill="currentColor">
             <path d="M0 100 Q50 0, 100 0 T200 100 T100 200 T0 100" className="text-emerald-600"/>
