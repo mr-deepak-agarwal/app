@@ -476,7 +476,7 @@ const LandingPage = () => {
       </section>
 
       {/* Blog Section */}
-      <section id="blog" className="py-24 bg-white">
+      <section id="blog" className="py-32 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="grid lg:grid-cols-12 gap-12 mb-12">
             {/* Left Side - Text and Button */}
