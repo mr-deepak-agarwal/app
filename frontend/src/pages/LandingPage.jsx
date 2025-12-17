@@ -633,44 +633,46 @@ const LandingPage = () => {
             </div>
           </div>
 
-          {/* Right Side - White Form */}
+          {/* Right Side - White Form in Rounded Card */}
           <div className="bg-white py-32 px-12 flex items-center">
             <div className="w-full max-w-xl mx-auto">
-              <h3 className="text-[42px] leading-[1.1] font-bold text-gray-900 mb-12">We'd love to hear from you</h3>
-              <form className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-[15px] font-medium text-gray-900 mb-2">Name</label>
-                    <input
-                      type="text"
-                      placeholder="Enter your name"
-                      className="w-full px-5 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
-                    />
+              <div className="bg-white rounded-3xl p-10 shadow-lg border-2 border-gray-100">
+                <h3 className="text-[38px] leading-[1.1] font-bold text-gray-900 mb-8">We'd love to hear from you</h3>
+                <form className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-[15px] font-medium text-gray-900 mb-2">Name</label>
+                      <input
+                        type="text"
+                        placeholder="Enter your name"
+                        className="w-full px-5 h-12 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[15px] font-medium text-gray-900 mb-2">Email</label>
+                      <input
+                        type="email"
+                        placeholder="Enter your email"
+                        className="w-full px-5 h-12 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
+                      />
+                    </div>
                   </div>
                   <div>
-                    <label className="block text-[15px] font-medium text-gray-900 mb-2">Email</label>
-                    <input
-                      type="email"
-                      placeholder="Enter your email"
-                      className="w-full px-5 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px] bg-white"
-                    />
+                    <label className="block text-[15px] font-medium text-gray-900 mb-2">Message</label>
+                    <textarea
+                      rows="5"
+                      placeholder="Enter your message"
+                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px] bg-white"
+                    ></textarea>
                   </div>
-                </div>
-                <div>
-                  <label className="block text-[15px] font-medium text-gray-900 mb-2">Message</label>
-                  <textarea
-                    rows="6"
-                    placeholder="Enter your message"
-                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px] bg-white"
-                  ></textarea>
-                </div>
-                <p className="text-[13px] text-gray-500">
-                  All the fields are required. By sending the form you agree to the <a href="#" className="text-emerald-600 hover:underline">Terms & Conditions</a> and <a href="#" className="text-emerald-600 hover:underline">Privacy Policy</a>.
-                </p>
-                <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[15px] font-medium rounded-lg">
-                  Send Message
-                </Button>
-              </form>
+                  <p className="text-[13px] text-gray-500 leading-[1.6]">
+                    All the fields are required. By sending the form you agree to the <a href="#" className="text-emerald-600 hover:underline">Terms & Conditions</a> and <a href="#" className="text-emerald-600 hover:underline">Privacy Policy</a>.
+                  </p>
+                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[15px] font-medium rounded-lg">
+                    Send Message
+                  </Button>
+                </form>
+              </div>
             </div>
           </div>
         </div>
