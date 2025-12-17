@@ -420,7 +420,7 @@ const LandingPage = () => {
       </section>
 
       {/* Testimonials Full */}
-      <section className="py-24 bg-white">
+      <section className="py-32 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
             <h2 className="text-[48px] font-bold text-gray-900">Clients Stories</h2>
