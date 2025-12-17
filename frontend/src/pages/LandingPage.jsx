@@ -573,51 +573,49 @@ const LandingPage = () => {
               </svg>
             </div>
 
-            <div className="relative z-10 space-y-12 max-w-md">
+            <div className="relative z-10 space-y-8 max-w-md">
               {/* Address Card */}
-              <div className="text-white">
-                <div className="flex items-start space-x-4 mb-8">
-                  <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-8 h-8 text-white" />
+              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8">
+                <div className="flex items-start space-x-5">
+                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-8 h-8 text-emerald-600" />
                   </div>
-                  <div>
-                    <h3 className="text-[20px] font-bold mb-2">Address</h3>
-                    <p className="text-[15px] text-emerald-50 leading-[1.7] mb-3">
+                  <div className="flex-1">
+                    <h3 className="text-[20px] font-bold text-gray-900 mb-2">Address</h3>
+                    <p className="text-[15px] text-gray-600 leading-[1.7] mb-3">
                       2nd Floor, CMM Building,<br/>
                       Rua de Ourém, Panaji,<br/>
                       Goa 403001, India
                     </p>
-                    <a href="#" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">See Map</a>
+                    <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">See Map</a>
                   </div>
                 </div>
-                <div className="h-px bg-white/20"></div>
               </div>
 
               {/* Email Card */}
-              <div className="text-white">
-                <div className="flex items-start space-x-4 mb-8">
-                  <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-8 h-8 text-white" />
+              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8">
+                <div className="flex items-start space-x-5">
+                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-8 h-8 text-emerald-600" />
                   </div>
-                  <div>
-                    <h3 className="text-[20px] font-bold mb-2">Email</h3>
-                    <p className="text-[15px] text-emerald-50 mb-3">contact@marcglocal.com</p>
-                    <a href="mailto:contact@marcglocal.com" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">Say Hello</a>
+                  <div className="flex-1">
+                    <h3 className="text-[20px] font-bold text-gray-900 mb-2">Email</h3>
+                    <p className="text-[15px] text-gray-600 mb-3">contact@marcglocal.com</p>
+                    <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">Say Hello</a>
                   </div>
                 </div>
-                <div className="h-px bg-white/20"></div>
               </div>
 
               {/* Phone Card */}
-              <div className="text-white">
-                <div className="flex items-start space-x-4">
-                  <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-8 h-8 text-white" />
+              <div className="bg-white/95 backdrop-blur-sm rounded-3xl p-8">
+                <div className="flex items-start space-x-5">
+                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-8 h-8 text-emerald-600" />
                   </div>
-                  <div>
-                    <h3 className="text-[20px] font-bold mb-2">Phone</h3>
-                    <p className="text-[15px] text-emerald-50 mb-3">+91 93596 28675</p>
-                    <a href="tel:+919359628675" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">Call now</a>
+                  <div className="flex-1">
+                    <h3 className="text-[20px] font-bold text-gray-900 mb-2">Phone</h3>
+                    <p className="text-[15px] text-gray-600 mb-3">+91 93596 28675</p>
+                    <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">Call now</a>
                   </div>
                 </div>
               </div>
