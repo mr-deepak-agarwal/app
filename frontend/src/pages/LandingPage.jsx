@@ -8,77 +8,49 @@ import {
   Globe2,
   Target,
   Briefcase,
-  ChevronRight,
   Phone,
   Mail,
   MapPin,
   Award,
-  Clock,
   CheckCircle2,
   ArrowRight,
   Menu,
-  X
+  X,
+  Star,
+  Linkedin,
+  Twitter,
+  Facebook,
+  Play
 } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
 
 const LandingPage = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const services = [
     {
       icon: BarChart3,
       title: 'Market Research',
-      description: 'In-depth market analysis and consumer insights to drive informed business decisions and identify growth opportunities.'
+      description: 'In-depth market analysis and consumer insights to drive informed business decisions and identify growth opportunities.',
+      features: ['Market Sizing', 'Consumer Insights', 'Competitive Analysis']
     },
     {
       icon: TrendingUp,
       title: 'Growth Strategy',
-      description: 'Strategic planning to overcome challenges and achieve sustainable expansion with measurable outcomes.'
+      description: 'Strategic planning to overcome challenges and achieve sustainable expansion with measurable outcomes.',
+      features: ['Strategic Planning', 'SOP Development', 'Financial Modeling']
     },
     {
       icon: Briefcase,
       title: 'Mergers & Acquisitions',
-      description: 'Expert guidance through due diligence, valuation, and deal advisory for strategic transactions.'
+      description: 'Expert guidance through due diligence, valuation, and deal advisory for strategic transactions.',
+      features: ['Due Diligence', 'Valuation', 'Deal Advisory']
     },
     {
       icon: Globe2,
       title: 'Internationalization',
-      description: 'Designing strategies for products and services to expand across multiple countries seamlessly.'
-    },
-    {
-      icon: Target,
-      title: 'Financial Analytics',
-      description: 'Comprehensive financial modeling, analysis, and performance evaluation for confident decisions.'
-    },
-    {
-      icon: Users,
-      title: 'Business Advisory',
-      description: 'Strategic guidance across operations, compliance, systems, and organizational development.'
+      description: 'Designing strategies for products and services to expand across multiple countries seamlessly.',
+      features: ['Market Entry', 'Global Strategy', 'Partnerships']
     }
-  ];
-
-  const industries = [
-    'Healthcare & Pharma',
-    'Hospitality & Tourism',
-    'Manufacturing',
-    'Technology',
-    'FMCG',
-    'E-Commerce & Retail',
-    'Construction & Infrastructure',
-    'Automobile & Mobility',
-    'Financial Services',
-    'Education',
-    'Food & Beverage',
-    'Logistics & Supply Chain'
   ];
 
   const stats = [
@@ -88,44 +60,48 @@ const LandingPage = () => {
     { value: '100+', label: 'Happy Clients' }
   ];
 
-  const values = [
-    {
-      title: 'Big 4 Experience',
-      description: 'Our management has been part of PWC due diligence division, giving us world-class standards.',
-      icon: Award
-    },
-    {
-      title: 'Industry Experience',
-      description: 'More than a decade of market research experience across industries and geographies.',
-      icon: Clock
-    },
-    {
-      title: 'Fast & Effective',
-      description: 'Customized solutions cost-effectively delivered in the fastest turnaround time.',
-      icon: CheckCircle2
-    },
-    {
-      title: 'Personalized Service',
-      description: 'In-depth review of your capabilities, pain points, and goals for tailored solutions.',
-      icon: Users
-    }
-  ];
-
   const testimonials = [
     {
       quote: "MARC brings a unique blend of big 4 exposure with a local lineage. That gives them a unique perspective and insight to add value to corporates.",
       author: "Deepak Tripathi",
-      position: "President, Tulip Diagnostics Pvt. Ltd."
+      position: "President, Tulip Diagnostics Pvt. Ltd.",
+      rating: 4.5
     },
     {
       quote: "We were immensely satisfied with the attention to detailing. The team was highly sensitive to our needs, very flexible and result oriented.",
       author: "Anand Chatterjee",
-      position: "GM, Planet Hollywood Beach Resort, Goa"
+      position: "GM, Planet Hollywood Beach Resort, Goa",
+      rating: 4.5
     },
     {
       quote: "MARC is highly experienced and professional in the transaction advisory space. They have provided us with the ability to scale quickly and exceed client expectations.",
       author: "Rakesh Parikh",
-      position: "Managing Director, Pivot Capital LLC"
+      position: "Managing Director, Pivot Capital LLC",
+      rating: 4.5
+    }
+  ];
+
+  const caseStudies = [
+    {
+      title: 'Strategic Market Entry for Global Healthcare Brand',
+      metric: '3X',
+      metricLabel: 'Market Share Growth',
+      category: 'Healthcare',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop&q=85'
+    },
+    {
+      title: 'Digital Transformation for Hospitality Leader',
+      metric: '70%',
+      metricLabel: 'Operational Efficiency',
+      category: 'Hospitality',
+      image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&h=600&fit=crop&q=85'
+    },
+    {
+      title: 'M&A Advisory for Manufacturing Giant',
+      metric: '$50M+',
+      metricLabel: 'Deal Value',
+      category: 'Manufacturing',
+      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop&q=85'
     }
   ];
 
@@ -136,139 +112,229 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-transparent'
-      }`}>
+      <nav className="sticky top-0 bg-white border-b border-gray-100 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">M</span>
+              <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-lg">M</span>
               </div>
-              <span className={`text-2xl font-bold ${
-                isScrolled ? 'text-gray-900' : 'text-white'
-              }`}>MARC Glocal</span>
+              <span className="text-xl font-bold text-gray-900">MARC.</span>
             </div>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#services" className={`transition-colors ${
-                isScrolled ? 'text-gray-600 hover:text-emerald-600' : 'text-white/90 hover:text-white'
-              }`}>Services</a>
-              <a href="#industries" className={`transition-colors ${
-                isScrolled ? 'text-gray-600 hover:text-emerald-600' : 'text-white/90 hover:text-white'
-              }`}>Industries</a>
-              <a href="#about" className={`transition-colors ${
-                isScrolled ? 'text-gray-600 hover:text-emerald-600' : 'text-white/90 hover:text-white'
-              }`}>About</a>
-              <Button
-                onClick={scrollToContact}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
-              >
-                Contact Us
-              </Button>
+              <a href="#home" className="text-emerald-600 hover:text-emerald-700 font-medium">Home</a>
+              <a href="#about" className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">About</a>
+              <a href="#services" className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Services</a>
+              <a href="#case-studies" className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Portfolio</a>
+              <a href="#blog" className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Blog</a>
+              <a href="#contact" className="text-gray-600 hover:text-emerald-600 font-medium transition-colors">Contact</a>
+            </div>
+
+            <div className="hidden md:flex items-center space-x-4">
+              <a href="tel:+919359628675" className="flex items-center text-gray-600 hover:text-emerald-600 transition-colors">
+                <Phone className="w-4 h-4 mr-2" />
+                <span className="font-medium">+91 93596 28675</span>
+              </a>
+              <div className="flex items-center space-x-2">
+                <a href="#" className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-emerald-600 hover:text-emerald-600 transition-colors">
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a href="#" className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-emerald-600 hover:text-emerald-600 transition-colors">
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a href="#" className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-emerald-600 hover:text-emerald-600 transition-colors">
+                  <Twitter className="w-4 h-4" />
+                </a>
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden"
-            >
-              {mobileMenuOpen ? (
-                <X className={isScrolled ? 'text-gray-900' : 'text-white'} />
-              ) : (
-                <Menu className={isScrolled ? 'text-gray-900' : 'text-white'} />
-              )}
+            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden">
+              {mobileMenuOpen ? <X className="text-gray-900" /> : <Menu className="text-gray-900" />}
             </button>
           </div>
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden mt-4 pb-4 space-y-4">
-              <a href="#services" className="block text-gray-600 hover:text-emerald-600">Services</a>
-              <a href="#industries" className="block text-gray-600 hover:text-emerald-600">Industries</a>
-              <a href="#about" className="block text-gray-600 hover:text-emerald-600">About</a>
-              <Button
-                onClick={scrollToContact}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
-              >
-                Contact Us
-              </Button>
+              <a href="#home" className="block text-emerald-600 font-medium">Home</a>
+              <a href="#about" className="block text-gray-600">About</a>
+              <a href="#services" className="block text-gray-600">Services</a>
+              <a href="#case-studies" className="block text-gray-600">Portfolio</a>
+              <a href="#contact" className="block text-gray-600">Contact</a>
             </div>
           )}
         </div>
       </nav>
 
-      {/* Hero Section with Animated Gradient Overlay */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Animated Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-900">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-            <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
-            <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-emerald-600 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
-          </div>
-        </div>
-
-        {/* Overlay Pattern */}
-        <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:60px_60px]"></div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center text-white">
-          <div className="space-y-8 animate-fade-in">
-            <div className="inline-block px-4 py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
-              <span className="text-sm font-medium">Trusted by 300+ Organizations Globally</span>
+      {/* Hero Section */}
+      <section id="home" className="py-20 lg:py-32 bg-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Hero Image with Floating Pills */}
+            <div className="relative order-2 lg:order-1">
+              {/* Decorative Dots */}
+              <div className="absolute -top-8 -left-8 w-32 h-32 grid grid-cols-5 gap-2">
+                {[...Array(25)].map((_, i) => (
+                  <div key={i} className="w-2 h-2 rounded-full bg-gray-200"></div>
+                ))}
+              </div>
+              <div className="absolute -top-8 -left-4 text-yellow-500">
+                <Star className="w-8 h-8 fill-current" />
+              </div>
+              
+              <div className="relative rounded-3xl overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=900&fit=crop&q=85"
+                  alt="Business consulting"
+                  className="w-full h-auto"
+                />
+                
+                {/* Floating Service Pills */}
+                <div className="absolute top-8 left-8 bg-white rounded-full px-6 py-3 shadow-xl flex items-center space-x-3 animate-float">
+                  <div className="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center">
+                    <BarChart3 className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="font-semibold text-gray-900">Market Research</span>
+                </div>
+                
+                <div className="absolute top-32 left-8 bg-white rounded-full px-6 py-3 shadow-xl flex items-center space-x-3 animate-float" style={{animationDelay: '1s'}}>
+                  <div className="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="font-semibold text-gray-900">Growth Strategy</span>
+                </div>
+                
+                <div className="absolute top-56 left-8 bg-white rounded-full px-6 py-3 shadow-xl flex items-center space-x-3 animate-float" style={{animationDelay: '2s'}}>
+                  <div className="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center">
+                    <Briefcase className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="font-semibold text-gray-900">M&A Advisory</span>
+                </div>
+              </div>
             </div>
-            
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-              We Shape Decisions<br />
-              <span className="bg-gradient-to-r from-emerald-300 to-teal-300 bg-clip-text text-transparent">
-                for the Better
-              </span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
-              Strategic consulting and market research that drives business growth across 30+ countries
-            </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            {/* Hero Content */}
+            <div className="order-1 lg:order-2">
+              <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                Strategic Business Consulting Agency
+              </h1>
+              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                We're a global consulting firm delivering data-driven insights and strategic solutions to businesses across 30+ countries.
+              </p>
+              
               <Button
                 onClick={scrollToContact}
-                size="lg"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-6 text-lg group"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-6 text-lg rounded-lg"
               >
-                Schedule Free Consulting
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                Get a Consultation
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-white text-white hover:bg-white hover:text-emerald-900 px-8 py-6 text-lg"
-              >
-                Explore Services
-              </Button>
+              
+              <div className="mt-8 space-y-3">
+                <div className="flex items-center text-gray-600">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 mr-3" />
+                  <span>No credit card required</span>
+                </div>
+                <div className="flex items-center text-gray-600">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 mr-3" />
+                  <span>Free 30 minute consultation</span>
+                </div>
+                <div className="flex items-center text-gray-600">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 mr-3" />
+                  <span>Free business analysis report</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-2">
-            <div className="w-1 h-3 bg-white/50 rounded-full animate-scroll"></div>
+        {/* Decorative Wave */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" fill="none" className="w-full h-24 text-gray-50">
+            <path d="M0 0C480 120 960 120 1440 0V120H0V0Z" fill="currentColor" />
+          </svg>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-gray-50 relative">
+        <div className="absolute top-0 right-0 w-64 h-64 opacity-10">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="2" className="text-emerald-600" />
+            <circle cx="100" cy="100" r="60" stroke="currentColor" strokeWidth="2" className="text-emerald-600" />
+          </svg>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+              Leading Business Consulting Firm Based in India
+            </h2>
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+              MARC combines deep industry experience, Big 4 expertise, and cutting-edge analytics to deliver insights that help businesses make better decisions and achieve sustainable growth.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-white p-8 rounded-2xl shadow-sm">
+                <div className="flex items-center mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-emerald-600 fill-current" />
+                  ))}
+                </div>
+                <p className="text-gray-600 mb-4 italic">"{testimonial.quote.substring(0, 80)}..."</p>
+                <p className="text-sm text-gray-500">Rated {testimonial.rating} on Trustpilot</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button
+              variant="outline"
+              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white px-8 py-6 text-lg rounded-full"
+            >
+              View Our Services
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20 bg-gray-50">
+      {/* CTA Banner */}
+      <section className="py-16 bg-gradient-to-r from-emerald-600 to-emerald-700 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 1440 320">
+            <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+          </svg>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <div className="text-white mb-6 md:mb-0">
+              <h2 className="text-3xl lg:text-4xl font-bold mb-2">Get free business consultation online</h2>
+              <p className="text-emerald-100 text-lg">Contact us and get free strategic consultation for your business.</p>
+            </div>
+            <Button
+              onClick={scrollToContact}
+              className="bg-white text-emerald-600 hover:bg-gray-100 px-8 py-6 text-lg rounded-lg whitespace-nowrap"
+            >
+              Get a Consultation
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Clients Logos */}
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold text-emerald-600 mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-gray-600 font-medium">{stat.label}</div>
+          <p className="text-center text-gray-500 mb-8 font-medium">Trusted by leading companies</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-40">
+            {['Envato', 'Unsplash', 'GitHub', 'Awwwards'].map((brand, index) => (
+              <div key={index} className="flex items-center justify-center">
+                <span className="text-2xl font-bold text-gray-400">{brand}</span>
               </div>
             ))}
           </div>
@@ -276,75 +342,38 @@ const LandingPage = () => {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-24 bg-white">
+      <section id="services" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Our Services</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 mb-4">
-              MARC Provides Actionable Answers
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+              Providing the Best Consulting Solutions for Our Clients
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Our professional strategy management consulting and business consulting services are tailored to meet the specific needs of our clients.
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto">
+              Our consulting services combine deep industry expertise with data-driven insights to help businesses navigate complexity and achieve their strategic goals.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-12">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <Card
-                  key={index}
-                  className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-emerald-500 cursor-pointer"
-                >
-                  <CardContent className="p-8">
-                    <div className="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-emerald-600 transition-colors">
-                      <Icon className="w-7 h-7 text-emerald-600 group-hover:text-white transition-colors" />
+                <div key={index} className="relative">
+                  <div className="flex items-start space-x-6">
+                    <div className="flex-shrink-0">
+                      <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center">
+                        <Icon className="w-8 h-8 text-emerald-600" />
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed">
-                      {service.description}
-                    </p>
-                    <div className="mt-6 flex items-center text-emerald-600 font-semibold group-hover:translate-x-2 transition-transform">
-                      Learn More
-                      <ChevronRight className="w-5 h-5 ml-1" />
+                    <div className="flex-1">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h3>
+                      <p className="text-gray-600 mb-6 leading-relaxed">{service.description}</p>
+                      <ul className="space-y-2">
+                        {service.features.map((feature, idx) => (
+                          <li key={idx} className="text-gray-500">{feature}</li>
+                        ))}
+                      </ul>
                     </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Why MARC Section */}
-      <section id="about" className="py-24 bg-gradient-to-br from-gray-50 to-emerald-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Our Values</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 mb-4">
-              Why Work With Us
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => {
-              const Icon = value.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
-                >
-                  <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl flex items-center justify-center mb-6">
-                    <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
-                    {value.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {value.description}
-                  </p>
                 </div>
               );
             })}
@@ -352,28 +381,99 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Industries Section */}
-      <section id="industries" className="py-24 bg-white">
+      {/* CTA with Image */}
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&q=85"
+                alt="Consultation"
+                className="rounded-3xl shadow-xl"
+              />
+            </div>
+            <div>
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                Looking for exclusive consulting services? Contact us today.
+              </h2>
+              <p className="text-xl text-gray-600 mb-8">
+                Get free online consultation for your brand and discover how we can help you achieve your business goals.
+              </p>
+              <Button
+                onClick={scrollToContact}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-6 text-lg rounded-lg"
+              >
+                Get Free Consultation
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies */}
+      <section id="case-studies" className="py-20 bg-white relative">
+        <div className="absolute top-20 right-20 w-48 h-48 opacity-10">
+          <svg viewBox="0 0 200 200" fill="currentColor" className="text-emerald-600">
+            <path d="M0 100 Q50 0, 100 0 T200 100 T100 200 T0 100" />
+          </svg>
+        </div>
+
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Industries</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 mb-4">
-              Shaping Better Business Decisions
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              MARC combines strategy management consulting and market research to help businesses across diverse sectors.
-            </p>
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Case Studies</h2>
+            <p className="text-xl text-gray-600">We help brands and businesses stand out in the changing landscape.</p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {industries.map((industry, index) => (
-              <div
-                key={index}
-                className="group bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 hover:border-emerald-500 rounded-xl p-6 text-center transition-all duration-300 hover:shadow-lg cursor-pointer"
-              >
-                <span className="text-gray-900 font-semibold group-hover:text-emerald-600 transition-colors">
-                  {industry}
-                </span>
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            {['Business to business', 'Non-profit business', 'Business to customer', 'Ecommerce'].map((cat, idx) => (
+              <button key={idx} className="px-6 py-2 rounded-full border border-gray-300 hover:border-emerald-600 hover:text-emerald-600 transition-colors">
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {caseStudies.map((study, index) => (
+              <Card key={index} className="group hover:shadow-2xl transition-all duration-300 overflow-hidden">
+                <div className="relative overflow-hidden">
+                  <img
+                    src={study.image}
+                    alt={study.title}
+                    className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <CardContent className="p-8">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{study.title}</h3>
+                  <div className="flex items-baseline space-x-2 mb-2">
+                    <span className="text-4xl font-bold text-emerald-600">{study.metric}</span>
+                  </div>
+                  <p className="text-gray-500">{study.metricLabel}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Button
+              variant="outline"
+              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white px-8 py-6 text-lg rounded-full"
+            >
+              Read All Case Studies
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 bg-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-5xl font-bold text-emerald-400 mb-2">{stat.value}</div>
+                <div className="text-gray-400">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -381,180 +481,143 @@ const LandingPage = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 bg-gray-900 text-white">
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <span className="text-emerald-400 font-semibold text-sm uppercase tracking-wider">Testimonials</span>
-            <h2 className="text-4xl md:text-5xl font-bold mt-3 mb-4">
-              Let Our Clients Speak for Us
-            </h2>
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">Clients Stories</h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-gray-800 border-gray-700 hover:border-emerald-500 transition-all duration-300">
-                <CardContent className="p-8">
-                  <div className="mb-6">
-                    <div className="flex text-emerald-400 mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <svg key={i} className="w-5 h-5 fill-current" viewBox="0 0 20 20">
-                          <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                        </svg>
-                      ))}
-                    </div>
-                    <p className="text-gray-300 leading-relaxed italic">
-                      "{testimonial.quote}"
-                    </p>
+          <div className="grid md:grid-cols-2 gap-12">
+            {testimonials.slice(0, 2).map((testimonial, index) => (
+              <div key={index} className="bg-white p-8 rounded-3xl shadow-lg">
+                <div className="flex items-start space-x-6">
+                  <img
+                    src={`https://i.pravatar.cc/150?img=${index + 10}`}
+                    alt={testimonial.author}
+                    className="w-20 h-20 rounded-full object-cover"
+                  />
+                  <div className="flex-1">
+                    <div className="text-4xl text-emerald-600 mb-4">"</div>
+                    <p className="text-gray-600 italic mb-6 leading-relaxed">{testimonial.quote}</p>
+                    <div className="font-bold text-gray-900">{testimonial.author}</div>
+                    <div className="text-sm text-gray-500">{testimonial.position}</div>
                   </div>
-                  <div className="border-t border-gray-700 pt-6">
-                    <div className="font-bold text-white">{testimonial.author}</div>
-                    <div className="text-sm text-gray-400 mt-1">{testimonial.position}</div>
-                  </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-emerald-600 to-emerald-800 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:60px_60px]"></div>
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Transform Your Business?
-          </h2>
-          <p className="text-xl text-emerald-50 mb-8">
-            Let's discuss how MARC can help you achieve your strategic goals and drive sustainable growth.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button
-              onClick={scrollToContact}
-              size="lg"
-              className="bg-white text-emerald-600 hover:bg-gray-100 px-8 py-6 text-lg"
-            >
-              Schedule a Consultation
-            </Button>
-            <a href="#services">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-white text-white hover:bg-white hover:text-emerald-600 px-8 py-6 text-lg"
-              >
-                Explore Services
-              </Button>
-            </a>
+      {/* Newsletter Section */}
+      <section id="blog" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&h=400&fit=crop&q=85"
+                alt="Newsletter"
+                className="rounded-3xl"
+              />
+            </div>
+            <div>
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+                Stay informed with our insights newsletter.
+              </h2>
+              <form className="space-y-4">
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none"
+                />
+                <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 text-lg rounded-lg">
+                  Subscribe Now
+                </Button>
+              </form>
+              <p className="text-sm text-gray-500 mt-4">
+                By sending the form you agree to the Terms & Conditions and Privacy Policy.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-24 bg-white">
+      <section id="contact" className="py-20 bg-gray-50 relative">
+        <div className="absolute bottom-0 right-0 w-64 h-64 opacity-10">
+          <svg viewBox="0 0 200 200" fill="currentColor" className="text-emerald-600">
+            <circle cx="100" cy="100" r="80" />
+          </svg>
+        </div>
+
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Get in Touch
-              </h2>
-              <p className="text-xl text-gray-600 mb-8">
-                Ready to embark on the journey of being data-driven? We'll reach out to you within a few hours.
-              </p>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+              Let's have a conversation
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              We're open to talking to good people. Just say hello, and we'll start productive cooperation.
+            </p>
+          </div>
 
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-emerald-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900">Call Us</div>
-                    <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700">
-                      +91 93596 28675
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-emerald-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900">Email Us</div>
-                    <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700">
-                      contact@marcglocal.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-emerald-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-gray-900">Visit Us</div>
-                    <p className="text-gray-600">
-                      2nd Floor, CMM Building<br />
-                      Rua de Ourém, Panaji<br />
-                      Goa 403001, India
-                    </p>
-                  </div>
-                </div>
+          <div className="grid lg:grid-cols-3 gap-8 mb-16">
+            <div className="bg-white p-8 rounded-2xl text-center">
+              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <MapPin className="w-8 h-8 text-emerald-600" />
               </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Address</h3>
+              <p className="text-gray-600 mb-4">
+                2nd Floor, CMM Building,<br />
+                Rua de Ourém, Panaji,<br />
+                Goa 403001, India
+              </p>
+              <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium">See Map</a>
             </div>
 
-            <div className="bg-gray-50 p-8 rounded-2xl">
-              <form className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none transition-colors"
-                    placeholder="John Doe"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none transition-colors"
-                    placeholder="john@company.com"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none transition-colors"
-                    placeholder="+91 98765 43210"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Message *
-                  </label>
-                  <textarea
-                    rows="4"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none transition-colors resize-none"
-                    placeholder="Tell us about your project..."
-                  ></textarea>
-                </div>
-
-                <Button
-                  type="submit"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-6 text-lg"
-                >
-                  Send Message
-                </Button>
-              </form>
+            <div className="bg-white p-8 rounded-2xl text-center border-2 border-emerald-600">
+              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Mail className="w-8 h-8 text-emerald-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Email</h3>
+              <p className="text-gray-600 mb-4">contact@marcglocal.com</p>
+              <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium">Say Hello</a>
             </div>
+
+            <div className="bg-white p-8 rounded-2xl text-center">
+              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Phone className="w-8 h-8 text-emerald-600" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Phone</h3>
+              <p className="text-gray-600 mb-4">+91 93596 28675</p>
+              <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700 font-medium">Call now</a>
+            </div>
+          </div>
+
+          <div className="bg-white p-12 rounded-3xl shadow-lg max-w-3xl mx-auto">
+            <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">We'd love to hear from you</h3>
+            <form className="space-y-6">
+              <input
+                type="text"
+                placeholder="Name"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none"
+              />
+              <input
+                type="email"
+                placeholder="Email"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none"
+              />
+              <textarea
+                rows="6"
+                placeholder="Message"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none"
+              ></textarea>
+              <p className="text-sm text-gray-500">
+                All the fields are required. By sending the form you agree to the Terms & Conditions and Privacy Policy.
+              </p>
+              <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 text-lg rounded-lg">
+                Send Message
+              </Button>
+            </form>
           </div>
         </div>
       </section>
@@ -564,14 +627,14 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div className="md:col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">M</span>
+              <div className="flex items-center space-x-2 mb-6">
+                <div className="w-10 h-10 bg-emerald-600 rounded-full flex items-center justify-center">
+                  <span className="text-white font-bold text-lg">M</span>
                 </div>
-                <span className="text-2xl font-bold text-white">MARC Glocal</span>
+                <span className="text-2xl font-bold text-white">MARC.</span>
               </div>
               <p className="text-gray-400 leading-relaxed mb-6">
-                We offer a wide range of business consulting services that we constantly look to expand. MARC is committed to Delivering Excellence & Partnering Success by driving Economic Growth.
+                MARC is committed to Delivering Excellence & Partnering Success by driving Economic Growth through strategic consulting and market research.
               </p>
             </div>
 
@@ -580,7 +643,7 @@ const LandingPage = () => {
               <ul className="space-y-2">
                 <li><a href="#about" className="hover:text-emerald-400 transition-colors">About Us</a></li>
                 <li><a href="#services" className="hover:text-emerald-400 transition-colors">Services</a></li>
-                <li><a href="#industries" className="hover:text-emerald-400 transition-colors">Industries</a></li>
+                <li><a href="#case-studies" className="hover:text-emerald-400 transition-colors">Portfolio</a></li>
                 <li><a href="#contact" className="hover:text-emerald-400 transition-colors">Contact</a></li>
               </ul>
             </div>
@@ -597,35 +660,23 @@ const LandingPage = () => {
           </div>
 
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm">
+            <p className="text-gray-400 text-sm mb-4 md:mb-0">
               © 2025 Mangal Analytics and Research Consulting (MARC). All Rights Reserved.
             </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors">
-                <span className="sr-only">LinkedIn</span>
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
+            <div className="flex space-x-4">
+              <a href="#" className="hover:text-emerald-400 transition-colors">
+                <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors">
-                <span className="sr-only">Twitter</span>
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
-                </svg>
+              <a href="#" className="hover:text-emerald-400 transition-colors">
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a href="#" className="hover:text-emerald-400 transition-colors">
+                <Twitter className="w-5 h-5" />
               </a>
             </div>
           </div>
         </div>
       </footer>
-
-      {/* Floating Contact Button */}
-      <button
-        onClick={scrollToContact}
-        className="fixed bottom-8 right-8 w-16 h-16 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-2xl flex items-center justify-center z-50 hover:scale-110 transition-all duration-300"
-        aria-label="Contact Us"
-      >
-        <Phone className="w-6 h-6" />
-      </button>
     </div>
   );
 };
