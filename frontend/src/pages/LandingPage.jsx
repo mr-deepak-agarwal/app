@@ -578,7 +578,7 @@ const LandingPage = () => {
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Left Side - Green Gradient with Contact Cards */}
-            <div className="bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 p-12 rounded-3xl relative overflow-hidden shadow-lg">
+            <div className="bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-600 p-12 rounded-3xl relative overflow-hidden shadow-lg">
               <div className="absolute inset-0 opacity-10">
                 <svg className="w-full h-full" viewBox="0 0 1440 320">
                   <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
