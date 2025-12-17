@@ -18,7 +18,8 @@ import {
   X,
   Facebook,
   Linkedin,
-  Twitter
+  Twitter,
+  Calendar
 } from 'lucide-react';
 
 const LandingPage = () => {
@@ -29,12 +30,11 @@ const LandingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Navigation - Exact Match */}
+    <div className="min-h-screen bg-white font-sans">
+      {/* Navigation */}
       <nav className="sticky top-0 bg-white border-b border-gray-100 z-50">
         <div className="max-w-[1400px] mx-auto px-8 py-5">
           <div className="flex items-center justify-between">
-            {/* Logo */}
             <div className="flex items-center space-x-3">
               <div className="w-11 h-11 bg-emerald-600 rounded-full flex items-center justify-center">
                 <span className="text-white font-bold text-lg">M</span>
@@ -42,7 +42,6 @@ const LandingPage = () => {
               <span className="text-2xl font-bold text-gray-900">MARC.</span>
             </div>
 
-            {/* Desktop Menu */}
             <div className="hidden lg:flex items-center space-x-10">
               <a href="#home" className="text-[15px] font-medium text-emerald-600 hover:text-emerald-700 transition-colors">Home</a>
               <a href="#about" className="text-[15px] font-medium text-gray-700 hover:text-emerald-600 transition-colors">About</a>
@@ -52,7 +51,6 @@ const LandingPage = () => {
               <a href="#contact" className="text-[15px] font-medium text-gray-700 hover:text-emerald-600 transition-colors">Contact</a>
             </div>
 
-            {/* Right Side */}
             <div className="hidden lg:flex items-center space-x-6">
               <a href="tel:+919359628675" className="flex items-center text-[15px] font-medium text-gray-700 hover:text-emerald-600 transition-colors">
                 <Phone className="w-4 h-4 mr-2" />
@@ -71,13 +69,11 @@ const LandingPage = () => {
               </div>
             </div>
 
-            {/* Mobile Menu Button */}
             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="lg:hidden">
               {mobileMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
 
-          {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="lg:hidden mt-6 pb-4 space-y-4">
               <a href="#home" className="block text-emerald-600 font-medium">Home</a>
@@ -90,25 +86,22 @@ const LandingPage = () => {
         </div>
       </nav>
 
-      {/* Hero Section - Exact Match */}
-      <section id="home" className="pt-24 pb-32 bg-white relative overflow-hidden">
+      {/* Hero Section */}
+      <section id="home" className="pt-16 pb-32 bg-white relative overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* Left - Image with Pills */}
-            <div className="relative order-2 lg:order-1">
-              {/* Decorative Dots */}
+            <div className="relative order-2 lg:order-1 mt-12">
               <div className="absolute -top-10 -left-10 grid grid-cols-10 gap-[6px] opacity-30">
                 {[...Array(50)].map((_, i) => (
                   <div key={i} className="w-[6px] h-[6px] rounded-full bg-gray-300"></div>
                 ))}
               </div>
               
-              {/* Star */}
               <div className="absolute -top-6 left-8 z-10">
                 <Star className="w-10 h-10 text-yellow-400 fill-yellow-400" />
               </div>
 
-              {/* Main Image */}
               <div className="relative rounded-[32px] overflow-hidden shadow-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&h=850&fit=crop&q=90"
@@ -116,22 +109,21 @@ const LandingPage = () => {
                   className="w-full h-auto"
                 />
                 
-                {/* Floating Pills */}
-                <div className="absolute top-10 left-8 bg-white rounded-full pl-2 pr-5 py-2 shadow-2xl flex items-center space-x-3 animate-float">
+                <div className="absolute top-10 left-8 bg-white rounded-full pl-2 pr-5 py-2 shadow-2xl flex items-center space-x-3">
                   <div className="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
                     <BarChart3 className="w-6 h-6 text-white" />
                   </div>
                   <span className="font-semibold text-gray-900 text-[15px]">Market Research</span>
                 </div>
                 
-                <div className="absolute top-32 left-8 bg-white rounded-full pl-2 pr-5 py-2 shadow-2xl flex items-center space-x-3 animate-float" style={{animationDelay: '1s'}}>
+                <div className="absolute top-32 left-8 bg-white rounded-full pl-2 pr-5 py-2 shadow-2xl flex items-center space-x-3">
                   <div className="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center flex-shrink-0">
                     <TrendingUp className="w-6 h-6 text-white" />
                   </div>
                   <span className="font-semibold text-gray-900 text-[15px]">Growth Strategy</span>
                 </div>
                 
-                <div className="absolute top-[224px] left-8 bg-white rounded-full pl-2 pr-5 py-2 shadow-2xl flex items-center space-x-3 animate-float" style={{animationDelay: '2s'}}>
+                <div className="absolute top-[224px] left-8 bg-white rounded-full pl-2 pr-5 py-2 shadow-2xl flex items-center space-x-3">
                   <div className="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center flex-shrink-0">
                     <Globe2 className="w-6 h-6 text-white" />
                   </div>
@@ -141,17 +133,17 @@ const LandingPage = () => {
             </div>
 
             {/* Right - Content */}
-            <div className="order-1 lg:order-2">
-              <h1 className="text-[56px] leading-[1.15] font-bold text-gray-900 mb-7">
-                Strategic Business Consulting Agency
+            <div className="order-1 lg:order-2 pt-8">
+              <h1 className="text-[64px] leading-[1.1] font-bold text-gray-900 mb-7">
+                Strategic Business<br/>Consulting Agency
               </h1>
-              <p className="text-[19px] text-gray-600 leading-relaxed mb-8">
+              <p className="text-[18px] text-gray-600 leading-[1.7] mb-8">
                 We're a global consulting firm delivering data-driven insights and strategic solutions to businesses across 30+ countries.
               </p>
               
               <Button
                 onClick={scrollToContact}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 h-14 text-[16px] font-medium rounded-md mb-8"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 h-14 text-[15px] font-medium rounded-md mb-8"
               >
                 Get a Consultation
               </Button>
@@ -174,7 +166,6 @@ const LandingPage = () => {
           </div>
         </div>
 
-        {/* Wave Divider */}
         <div className="absolute bottom-0 left-0 right-0 w-full">
           <svg viewBox="0 0 1440 100" fill="none" className="w-full h-20 text-gray-50">
             <path d="M0,50 Q360,0 720,50 T1440,50 L1440,100 L0,100 Z" fill="currentColor"/>
@@ -182,7 +173,7 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* About Section - Exact Match */}
+      {/* About Section */}
       <section id="about" className="py-24 bg-gray-50 relative">
         <div className="absolute top-20 right-20">
           <svg className="w-48 h-48 opacity-5" viewBox="0 0 200 200">
@@ -193,15 +184,14 @@ const LandingPage = () => {
 
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
-            <h2 className="text-[48px] leading-tight font-bold text-gray-900 mb-6">
+            <h2 className="text-[48px] leading-[1.2] font-bold text-gray-900 mb-6">
               Leading Business Consulting Firm<br/>Based in India
             </h2>
-            <p className="text-[19px] text-gray-600 leading-relaxed max-w-4xl mx-auto">
+            <p className="text-[18px] text-gray-600 leading-[1.7] max-w-4xl mx-auto">
               MARC combines deep industry experience, Big 4 expertise, and cutting-edge analytics to deliver insights that help businesses make better decisions and achieve sustainable growth.
             </p>
           </div>
 
-          {/* Testimonial Cards */}
           <div className="grid md:grid-cols-3 gap-8 mb-14">
             {[
               { text: 'Really impressed with the service and the results!' },
@@ -214,17 +204,16 @@ const LandingPage = () => {
                     <Star key={i} className="w-5 h-5 text-emerald-600 fill-emerald-600 mr-1" />
                   ))}
                 </div>
-                <p className="text-gray-700 text-[16px] leading-relaxed mb-4 italic">"{item.text}"</p>
-                <p className="text-gray-500 text-[14px]">Rated 4.5 on Trustpilot</p>
+                <p className="text-gray-700 text-[15px] leading-[1.7] mb-4 italic">"{item.text}"</p>
+                <p className="text-gray-500 text-[13px]">Rated 4.5 on Trustpilot</p>
               </div>
             ))}
           </div>
 
-          {/* CTA Button */}
           <div className="text-center">
             <Button
               variant="outline"
-              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white h-14 px-8 text-[16px] font-medium rounded-full transition-all"
+              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white h-14 px-8 text-[15px] font-medium rounded-full"
             >
               View Our Services
               <ArrowRight className="ml-2 w-5 h-5" />
@@ -233,7 +222,7 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* CTA Banner - Exact Match */}
+      {/* CTA Banner */}
       <section className="py-16 bg-gradient-to-r from-emerald-600 to-emerald-700 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <svg className="w-full h-full" viewBox="0 0 1440 320">
@@ -244,12 +233,12 @@ const LandingPage = () => {
         <div className="max-w-[1400px] mx-auto px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="text-white">
-              <h2 className="text-[38px] font-bold mb-2">Get free business consultation online</h2>
-              <p className="text-emerald-50 text-[17px]">Contact us and get free strategic consultation for your business.</p>
+              <h2 className="text-[36px] font-bold mb-2">Get free business consultation online</h2>
+              <p className="text-emerald-50 text-[16px]">Contact us and get free strategic consultation for your business.</p>
             </div>
             <Button
               onClick={scrollToContact}
-              className="bg-white text-emerald-600 hover:bg-gray-50 h-14 px-8 text-[16px] font-medium rounded-md whitespace-nowrap flex-shrink-0"
+              className="bg-white text-emerald-600 hover:bg-gray-50 h-14 px-8 text-[15px] font-medium rounded-md whitespace-nowrap flex-shrink-0"
             >
               Get a Consultation
             </Button>
@@ -257,10 +246,10 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Clients Logos - Exact Match */}
+      {/* Clients Logos */}
       <section className="py-16 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
-          <p className="text-center text-gray-500 mb-10 text-[15px] font-medium">Trusted by leading companies</p>
+          <p className="text-center text-gray-500 mb-10 text-[14px] font-medium">Trusted by leading companies</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12 items-center">
             {['Envato', 'Unsplash', 'GitHub', 'Awwwards'].map((brand) => (
               <div key={brand} className="flex items-center justify-center opacity-30 grayscale hover:opacity-60 hover:grayscale-0 transition-all">
@@ -271,19 +260,18 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Services Section - Exact Match */}
+      {/* Services Section */}
       <section id="services" className="py-24 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
-            <h2 className="text-[48px] leading-tight font-bold text-gray-900 mb-6">
+            <h2 className="text-[48px] leading-[1.2] font-bold text-gray-900 mb-6">
               Providing the Best Consulting Solutions<br/>for Our Clients
             </h2>
-            <p className="text-[18px] text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-[17px] text-gray-600 max-w-4xl mx-auto leading-[1.7]">
               Our consulting services combine deep industry expertise with data-driven insights to help businesses navigate complexity and achieve their strategic goals.
             </p>
           </div>
 
-          {/* Services Grid */}
           <div className="grid md:grid-cols-2 gap-x-16 gap-y-12">
             {[
               { icon: BarChart3, title: 'Market Research', desc: 'In-depth market analysis and consumer insights to drive informed business decisions and identify growth opportunities.', items: ['Market Sizing', 'Consumer Insights', 'Competitive Analysis'] },
@@ -300,11 +288,11 @@ const LandingPage = () => {
                     </div>
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-[24px] font-bold text-gray-900 mb-3">{service.title}</h3>
-                    <p className="text-[16px] text-gray-600 leading-relaxed mb-4">{service.desc}</p>
+                    <h3 className="text-[22px] font-bold text-gray-900 mb-3">{service.title}</h3>
+                    <p className="text-[15px] text-gray-600 leading-[1.7] mb-4">{service.desc}</p>
                     <ul className="space-y-1">
                       {service.items.map((item, i) => (
-                        <li key={i} className="text-[15px] text-gray-500">{item}</li>
+                        <li key={i} className="text-[14px] text-gray-500">{item}</li>
                       ))}
                     </ul>
                   </div>
@@ -315,9 +303,15 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* CTA with Image - Exact Match */}
-      <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
-        <div className="max-w-[1400px] mx-auto px-8">
+      {/* CTA with Image - Green Gradient */}
+      <section className="py-24 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 1440 320">
+            <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+          </svg>
+        </div>
+        
+        <div className="max-w-[1400px] mx-auto px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <img
@@ -327,15 +321,15 @@ const LandingPage = () => {
               />
             </div>
             <div>
-              <h2 className="text-[42px] leading-tight font-bold text-gray-900 mb-6">
+              <h2 className="text-[42px] leading-[1.2] font-bold mb-6">
                 Looking for exclusive consulting services? Contact us today.
               </h2>
-              <p className="text-[18px] text-gray-600 mb-8 leading-relaxed">
+              <p className="text-[17px] text-emerald-50 mb-8 leading-[1.7]">
                 Get free online consultation for your brand and discover how we can help you achieve your business goals.
               </p>
               <Button
                 onClick={scrollToContact}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white h-14 px-8 text-[16px] font-medium rounded-md"
+                className="bg-white text-emerald-600 hover:bg-gray-50 h-14 px-8 text-[15px] font-medium rounded-md"
               >
                 Get Free Consultation
                 <ArrowRight className="ml-2 w-5 h-5" />
@@ -345,7 +339,7 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Case Studies - Exact Match */}
+      {/* Case Studies */}
       <section id="portfolio" className="py-24 bg-white relative">
         <div className="absolute top-20 right-20">
           <svg className="w-56 h-56 opacity-5" viewBox="0 0 200 200" fill="currentColor">
@@ -356,45 +350,42 @@ const LandingPage = () => {
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-12">
             <h2 className="text-[48px] font-bold text-gray-900 mb-4">Case Studies</h2>
-            <p className="text-[18px] text-gray-600">We help brands and businesses stand out in the changing landscape.</p>
+            <p className="text-[17px] text-gray-600">We help brands and businesses stand out in the changing landscape.</p>
           </div>
 
-          {/* Filter Pills */}
           <div className="flex flex-wrap justify-center gap-3 mb-12">
             {['Business to business', 'Non-profit business', 'Business to customer', 'Ecommerce'].map((cat) => (
-              <button key={cat} className="px-6 py-2.5 rounded-full border-2 border-gray-200 hover:border-emerald-600 hover:text-emerald-600 text-[15px] font-medium transition-all">
+              <button key={cat} className="px-6 py-2.5 rounded-full border-2 border-gray-200 hover:border-emerald-600 hover:text-emerald-600 text-[14px] font-medium">
                 {cat}
               </button>
             ))}
           </div>
 
-          {/* Case Studies Grid */}
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&h=350&fit=crop&q=85', title: 'Strategic Market Entry for Global Healthcare Brand', metric: '3X', label: 'Market Share Growth' },
               { img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=500&h=350&fit=crop&q=85', title: 'Digital Transformation for Hospitality Leader', metric: '70%', label: 'Operational Efficiency' },
               { img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&h=350&fit=crop&q=85', title: 'M&A Advisory for Manufacturing Giant', metric: '$50M+', label: 'Deal Value' }
             ].map((study, idx) => (
-              <Card key={idx} className="group overflow-hidden hover:shadow-2xl transition-all duration-300 rounded-2xl border-0">
+              <Card key={idx} className="group overflow-hidden hover:shadow-2xl rounded-2xl border-0">
                 <div className="relative overflow-hidden">
-                  <img src={study.img} alt={study.title} className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"/>
+                  <img src={study.img} alt={study.title} className="w-full h-56 object-cover"/>
                 </div>
                 <CardContent className="p-8">
-                  <h3 className="text-[20px] font-bold text-gray-900 mb-6 leading-snug">{study.title}</h3>
+                  <h3 className="text-[19px] font-bold text-gray-900 mb-6 leading-[1.4]">{study.title}</h3>
                   <div className="mb-2">
                     <span className="text-5xl font-bold text-emerald-600">{study.metric}</span>
                   </div>
-                  <p className="text-gray-500 text-[15px]">{study.label}</p>
+                  <p className="text-gray-500 text-[14px]">{study.label}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          {/* CTA Button */}
           <div className="text-center mt-14">
             <Button
               variant="outline"
-              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white h-14 px-8 text-[16px] font-medium rounded-full transition-all"
+              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white h-14 px-8 text-[15px] font-medium rounded-full"
             >
               Read All Case Studies
               <ArrowRight className="ml-2 w-5 h-5" />
@@ -403,7 +394,7 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Three Steps - Exact Match */}
+      {/* Three Steps Section */}
       <section className="py-24 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
@@ -418,17 +409,17 @@ const LandingPage = () => {
             ].map((item, idx) => (
               <div key={idx} className="text-center">
                 <div className="mb-6">
-                  <span className="inline-block px-5 py-2 bg-emerald-100 text-emerald-600 rounded-full text-[14px] font-semibold">{item.step}</span>
+                  <span className="inline-block px-5 py-2 bg-emerald-100 text-emerald-600 rounded-full text-[13px] font-semibold">{item.step}</span>
                 </div>
-                <h3 className="text-[24px] font-bold text-gray-900 mb-4">{item.title}</h3>
-                <p className="text-[16px] text-gray-600 leading-relaxed">{item.desc}</p>
+                <h3 className="text-[22px] font-bold text-gray-900 mb-4">{item.title}</h3>
+                <p className="text-[15px] text-gray-600 leading-[1.7]">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials Full - Exact Match */}
+      {/* Testimonials Full */}
       <section className="py-24 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="text-center mb-16">
@@ -445,9 +436,9 @@ const LandingPage = () => {
                   <img src={testimonial.img} alt={testimonial.author} className="w-24 h-24 rounded-full object-cover flex-shrink-0"/>
                   <div className="flex-1">
                     <div className="text-6xl text-emerald-600 leading-none mb-4">"</div>
-                    <p className="text-[17px] text-gray-700 leading-relaxed mb-6 italic">{testimonial.quote}</p>
-                    <div className="font-bold text-gray-900 text-[16px]">{testimonial.author}</div>
-                    <div className="text-gray-500 text-[14px] mt-1">{testimonial.role}</div>
+                    <p className="text-[16px] text-gray-700 leading-[1.7] mb-6 italic">{testimonial.quote}</p>
+                    <div className="font-bold text-gray-900 text-[15px]">{testimonial.author}</div>
+                    <div className="text-gray-500 text-[13px] mt-1">{testimonial.role}</div>
                   </div>
                 </div>
               </div>
@@ -456,32 +447,112 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Newsletter - Exact Match */}
-      <section id="blog" className="py-24 bg-gradient-to-br from-gray-50 to-white">
+      {/* CTA Banner 2 */}
+      <section className="py-20 bg-gradient-to-r from-emerald-600 to-emerald-700 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 1440 320">
+            <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+          </svg>
+        </div>
+        
+        <div className="max-w-[1400px] mx-auto px-8 relative z-10 text-center">
+          <h2 className="text-[42px] font-bold text-white mb-4">Business Consulting Jumpstart</h2>
+          <p className="text-emerald-50 text-[17px] mb-8">The business consulting audit is generally conducted by a third person, not a member of an organization.</p>
+          <Button
+            onClick={scrollToContact}
+            className="bg-white text-emerald-600 hover:bg-gray-50 h-14 px-8 text-[15px] font-medium rounded-md"
+          >
+            Get a Consultation
+          </Button>
+          
+          <div className="flex flex-wrap justify-center gap-4 mt-12">
+            {['Business to business', 'Non-profit business', 'Business to customer', 'Ecommerce'].map((cat) => (
+              <span key={cat} className="px-5 py-2 bg-white/10 backdrop-blur-sm text-white rounded-full text-[13px] font-medium border border-white/20">
+                {cat}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section id="blog" className="py-24 bg-white">
         <div className="max-w-[1400px] mx-auto px-8">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-[48px] font-bold text-gray-900 mb-2">Our Blog</h2>
+              <p className="text-[17px] text-gray-600">Check the best consulting resources and the latest news about our company.</p>
+            </div>
+            <Button
+              variant="outline"
+              className="border-2 border-pink-500 text-pink-500 hover:bg-pink-500 hover:text-white h-12 px-6 text-[14px] font-medium rounded-full hidden md:flex items-center"
+            >
+              Read All Articles
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {[
+              { img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=85', title: 'Strategic Planning Steps That Will Help You to Grow Your Business', date: 'February 13, 2025', category: 'Articles' },
+              { img: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop&q=85', title: 'Top Five Trends for Business Consulting Companies', date: 'February 11, 2025', category: 'Tutorials' }
+            ].map((blog, idx) => (
+              <Card key={idx} className="group overflow-hidden hover:shadow-2xl rounded-2xl border-0">
+                <div className="relative overflow-hidden">
+                  <img src={blog.img} alt={blog.title} className="w-full h-64 object-cover"/>
+                </div>
+                <CardContent className="p-8">
+                  <h3 className="text-[22px] font-bold text-gray-900 mb-4 leading-[1.4] hover:text-emerald-600 cursor-pointer">
+                    {blog.title}
+                  </h3>
+                  <p className="text-[15px] text-gray-600 leading-[1.7] mb-4">
+                    The business environment is changing rapidly with new challenges and opportunities emerging every day.
+                  </p>
+                  <div className="flex items-center text-[13px] text-gray-500">
+                    <Calendar className="w-4 h-4 mr-2" />
+                    {blog.date}
+                    <span className="mx-2">•</span>
+                    {blog.category}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter - Green Gradient */}
+      <section className="py-24 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 1440 320">
+            <path fill="white" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+          </svg>
+        </div>
+        
+        <div className="max-w-[1400px] mx-auto px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <img
                 src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=700&h=500&fit=crop&q=85"
                 alt="Newsletter"
-                className="rounded-[32px] shadow-xl w-full"
+                className="rounded-[32px] shadow-2xl w-full"
               />
             </div>
             <div>
-              <h2 className="text-[42px] leading-tight font-bold text-gray-900 mb-6">
+              <h2 className="text-[42px] leading-[1.2] font-bold mb-6">
                 Stay informed with our insights newsletter.
               </h2>
               <form className="space-y-4">
                 <input
                   type="email"
                   placeholder="Your email"
-                  className="w-full px-6 h-14 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none text-[15px]"
+                  className="w-full px-6 h-14 border-2 border-white/30 bg-white/10 backdrop-blur-sm rounded-lg focus:border-white focus:outline-none text-[15px] text-white placeholder-white/70"
                 />
-                <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[16px] font-medium rounded-lg">
+                <Button className="w-full bg-white text-emerald-600 hover:bg-gray-50 h-14 text-[15px] font-medium rounded-lg">
                   Subscribe Now
                 </Button>
               </form>
-              <p className="text-[13px] text-gray-500 mt-4">
+              <p className="text-[13px] text-emerald-100 mt-4">
                 By sending the form you agree to the Terms & Conditions and Privacy Policy.
               </p>
             </div>
@@ -489,61 +560,59 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Contact Section - Exact Match */}
-      <section id="contact" className="py-24 bg-white relative">
+      {/* Contact Section - Green Gradient */}
+      <section id="contact" className="py-24 bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-900 text-white relative overflow-hidden">
         <div className="absolute bottom-0 right-0">
           <svg className="w-72 h-72 opacity-5" viewBox="0 0 200 200" fill="currentColor">
-            <circle cx="100" cy="100" r="80" className="text-emerald-600"/>
+            <circle cx="100" cy="100" r="80" className="text-white"/>
           </svg>
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-8">
+        <div className="max-w-[1400px] mx-auto px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-[48px] font-bold text-gray-900 mb-4">
+            <h2 className="text-[48px] font-bold mb-4">
               Let's have a conversation
             </h2>
-            <p className="text-[18px] text-gray-600 max-w-3xl mx-auto">
+            <p className="text-[17px] text-emerald-100 max-w-3xl mx-auto">
               We're open to talking to good people. Just say hello, and we'll start productive cooperation.
             </p>
           </div>
 
-          {/* Contact Cards */}
           <div className="grid lg:grid-cols-3 gap-8 mb-16">
-            <div className="bg-white border-2 border-gray-100 p-10 rounded-3xl text-center hover:border-emerald-200 transition-all">
-              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                <MapPin className="w-9 h-9 text-emerald-600" />
+            <div className="bg-emerald-600/50 backdrop-blur-sm border-2 border-white/20 p-10 rounded-3xl text-center hover:bg-emerald-600/70">
+              <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-6">
+                <MapPin className="w-9 h-9 text-white" />
               </div>
-              <h3 className="text-[20px] font-bold text-gray-900 mb-4">Address</h3>
-              <p className="text-[15px] text-gray-600 mb-4 leading-relaxed">
+              <h3 className="text-[20px] font-bold mb-4">Address</h3>
+              <p className="text-[15px] text-emerald-100 mb-4 leading-[1.7]">
                 2nd Floor, CMM Building,<br/>
                 Rua de Ourém, Panaji,<br/>
                 Goa 403001, India
               </p>
-              <a href="#" className="text-emerald-600 hover:text-emerald-700 font-medium text-[15px]">See Map</a>
+              <a href="#" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">See Map</a>
             </div>
 
-            <div className="bg-white border-2 border-emerald-600 p-10 rounded-3xl text-center">
-              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="bg-white/95 backdrop-blur-sm border-2 border-white p-10 rounded-3xl text-center text-gray-900">
+              <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Mail className="w-9 h-9 text-emerald-600" />
               </div>
-              <h3 className="text-[20px] font-bold text-gray-900 mb-4">Email</h3>
+              <h3 className="text-[20px] font-bold mb-4">Email</h3>
               <p className="text-[15px] text-gray-600 mb-4">contact@marcglocal.com</p>
-              <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[15px]">Say Hello</a>
+              <a href="mailto:contact@marcglocal.com" className="text-emerald-600 hover:text-emerald-700 font-medium text-[14px] underline">Say Hello</a>
             </div>
 
-            <div className="bg-white border-2 border-gray-100 p-10 rounded-3xl text-center hover:border-emerald-200 transition-all">
-              <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Phone className="w-9 h-9 text-emerald-600" />
+            <div className="bg-emerald-600/50 backdrop-blur-sm border-2 border-white/20 p-10 rounded-3xl text-center hover:bg-emerald-600/70">
+              <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-6">
+                <Phone className="w-9 h-9 text-white" />
               </div>
-              <h3 className="text-[20px] font-bold text-gray-900 mb-4">Phone</h3>
-              <p className="text-[15px] text-gray-600 mb-4">+91 93596 28675</p>
-              <a href="tel:+919359628675" className="text-emerald-600 hover:text-emerald-700 font-medium text-[15px]">Call now</a>
+              <h3 className="text-[20px] font-bold mb-4">Phone</h3>
+              <p className="text-[15px] text-emerald-100 mb-4">+91 93596 28675</p>
+              <a href="tel:+919359628675" className="text-white hover:text-emerald-200 font-medium text-[14px] underline">Call now</a>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-white border-2 border-gray-100 p-12 rounded-3xl max-w-3xl mx-auto">
-            <h3 className="text-[28px] font-bold text-gray-900 mb-8 text-center">We'd love to hear from you</h3>
+          <div className="bg-white/95 backdrop-blur-sm p-12 rounded-3xl max-w-3xl mx-auto text-gray-900">
+            <h3 className="text-[28px] font-bold mb-8 text-center">We'd love to hear from you</h3>
             <form className="space-y-6">
               <input
                 type="text"
@@ -560,10 +629,10 @@ const LandingPage = () => {
                 placeholder="Message"
                 className="w-full px-6 py-4 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none resize-none text-[15px]"
               ></textarea>
-              <p className="text-[13px] text-gray-500">
+              <p className="text-[12px] text-gray-500">
                 All the fields are required. By sending the form you agree to the Terms & Conditions and Privacy Policy.
               </p>
-              <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[16px] font-medium rounded-lg">
+              <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-14 text-[15px] font-medium rounded-lg">
                 Send Message
               </Button>
             </form>
@@ -571,7 +640,7 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Footer - Exact Match */}
+      {/* Footer */}
       <footer className="bg-gray-900 text-gray-400 py-16">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
@@ -582,7 +651,7 @@ const LandingPage = () => {
                 </div>
                 <span className="text-2xl font-bold text-white">MARC.</span>
               </div>
-              <p className="text-[15px] text-gray-400 leading-relaxed mb-6 max-w-md">
+              <p className="text-[15px] text-gray-400 leading-[1.7] mb-6 max-w-md">
                 MARC is committed to Delivering Excellence & Partnering Success by driving Economic Growth through strategic consulting and market research.
               </p>
             </div>
@@ -590,36 +659,36 @@ const LandingPage = () => {
             <div>
               <h3 className="text-white font-bold text-[16px] mb-5">Company</h3>
               <ul className="space-y-3">
-                <li><a href="#about" className="text-[15px] hover:text-emerald-400 transition-colors">About Us</a></li>
-                <li><a href="#services" className="text-[15px] hover:text-emerald-400 transition-colors">Services</a></li>
-                <li><a href="#portfolio" className="text-[15px] hover:text-emerald-400 transition-colors">Portfolio</a></li>
-                <li><a href="#contact" className="text-[15px] hover:text-emerald-400 transition-colors">Contact</a></li>
+                <li><a href="#about" className="text-[14px] hover:text-emerald-400">About Us</a></li>
+                <li><a href="#services" className="text-[14px] hover:text-emerald-400">Services</a></li>
+                <li><a href="#portfolio" className="text-[14px] hover:text-emerald-400">Portfolio</a></li>
+                <li><a href="#contact" className="text-[14px] hover:text-emerald-400">Contact</a></li>
               </ul>
             </div>
 
             <div>
               <h3 className="text-white font-bold text-[16px] mb-5">Resources</h3>
               <ul className="space-y-3">
-                <li><a href="#" className="text-[15px] hover:text-emerald-400 transition-colors">Insights</a></li>
-                <li><a href="#" className="text-[15px] hover:text-emerald-400 transition-colors">Case Studies</a></li>
-                <li><a href="#" className="text-[15px] hover:text-emerald-400 transition-colors">Careers</a></li>
-                <li><a href="#" className="text-[15px] hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="text-[14px] hover:text-emerald-400">Insights</a></li>
+                <li><a href="#" className="text-[14px] hover:text-emerald-400">Case Studies</a></li>
+                <li><a href="#" className="text-[14px] hover:text-emerald-400">Careers</a></li>
+                <li><a href="#" className="text-[14px] hover:text-emerald-400">Privacy Policy</a></li>
               </ul>
             </div>
           </div>
 
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-500 text-[14px]">
+            <p className="text-gray-500 text-[13px]">
               © 2025 Mangal Analytics and Research Consulting (MARC). All Rights Reserved.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400 transition-all">
+              <a href="#" className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400 transition-all">
+              <a href="#" className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400">
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400 transition-all">
+              <a href="#" className="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-emerald-400 hover:text-emerald-400">
                 <Twitter className="w-4 h-4" />
               </a>
             </div>
